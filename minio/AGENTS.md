@@ -7,6 +7,7 @@ internal MinIO for trace blobs — this instance is for everything else
 ## Image
 
 - `pgsty/minio:RELEASE.2026-04-17T00-00-00Z` — maintained build by the Pigsty project.
+- `pgsty/mc:RELEASE.2026-12-16T00-00-00Z` — client for the `minio-init` bucket job.
 - **Why not `minio/minio`?** The upstream `minio/minio` repository was archived
   on 2026-04-25 and the official images on Docker Hub / Quay have stopped
   receiving updates. `pgsty/minio` continues to publish maintained builds.

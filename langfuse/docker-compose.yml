@@ -138,10 +138,9 @@ services:
       start_period: 10s
 
   minio:
-    # Using quay.io/minio/minio (last stable: RELEASE.2025-09-07T16-13-09Z).
-    # Bitnami dropped the :latest tag; quay.io stopped updates when the
-    # minio/minio repo was archived 2026-04-25 — same last release either way.
-    image: ${MINIO_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
+    # Same pgsty/minio image as minio/. It ships mc, which createbuckets
+    # below uses.
+    image: ${MINIO_IMAGE:-pgsty/minio:RELEASE.2026-04-17T00-00-00Z}
     container_name: yai-langfuse-minio
     restart: unless-stopped
     command: server /data --console-address :9001
@@ -164,7 +163,7 @@ services:
       start_period: 10s
 
   createbuckets:
-    image: ${MINIO_IMAGE:-quay.io/minio/minio:RELEASE.2025-09-07T16-13-09Z}
+    image: ${MINIO_IMAGE:-pgsty/minio:RELEASE.2026-04-17T00-00-00Z}
     container_name: yai-langfuse-createbuckets
     depends_on:
       minio:
