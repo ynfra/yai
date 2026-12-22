@@ -29,7 +29,7 @@ Postgres. ClickHouse turns "average latency over 30 days" from seconds
 | langfuse-worker | `docker.io/langfuse/langfuse-worker` | `3` (floating major) |
 | postgres | `postgres` | `17.10` |
 | clickhouse | `clickhouse/clickhouse-server` | `24.12-alpine` |
-| minio | `bitnami/minio` | `latest` |
+| minio | `pgsty/minio` | `RELEASE.2026-04-17T00-00-00Z` |
 | redis | `redis` | `7-alpine` |
 
 Tag policy: float on the Langfuse major (`3`) for quick patches; pin to the
@@ -37,10 +37,8 @@ exact release (`3.174.1` as of 2026-05-13) when you need reproducibility.
 Backing stores (Postgres, ClickHouse, Redis) stay on pinned minors —
 upgrading them requires checking Langfuse compatibility notes first.
 
-> **Why bitnami/minio?** Upstream's docker-compose uses
-> `cgr.dev/chainguard/minio`. The yai project standardises on Bitnami's
-> MinIO image (see `../minio/`), so the env-var contract and `/bitnami/minio/data`
-> mount path match across stacks. Functionally equivalent.
+> MinIO uses the same `pgsty/minio` image as `../minio/`. The image ships `mc`,
+> which the `createbuckets` job uses.
 
 ## Ports
 
@@ -69,7 +67,7 @@ All state lives under `./data/` as bind mounts:
 ├── clickhouse/
 │   ├── data/                    → /var/lib/clickhouse        (trace OLAP store)
 │   └── logs/                    → /var/log/clickhouse-server
-├── minio/                       → /bitnami/minio/data        (event + media blobs)
+├── minio/                       → /data                       (event + media blobs)
 └── redis/                       → /data                       (queue state)
 ```
 
